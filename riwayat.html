@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Riwayat Jawaban AI</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f5f6fa; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #007bff; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h2>📜 Riwayat Jawaban AI</h2>
+    <a href="{{ url_for('smart_generator') }}">← Kembali ke Generator</a>
+    <table>
+        <tr>
+            <th>Tanggal</th>
+            <th>Mata Kuliah</th>
+            <th>Soal</th>
+            <th>Jawaban Ringkas</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.tanggal }}</td>
+            <td>{{ row.mk_kode }} - {{ row.nama_mk }}</td>
+            <td>{{ row.soal[:100] }}...</td>
+            <td>{{ row.jawaban[:100] }}...</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

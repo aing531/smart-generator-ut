@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Generator UT</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f8f9fa; }
+        form { background: white; padding: 20px; border-radius: 10px; width: 500px; margin: auto; box-shadow: 0 0 10px #ccc; }
+        input, select, textarea { width: 100%; padding: 8px; margin-bottom: 10px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h2 align="center">🎓 Smart Generator Universitas Terbuka</h2>
+    <form action="{{ url_for('smart_generator') }}" method="POST" enctype="multipart/form-data">
+        <label>Pilih Mata Kuliah:</label>
+        <select name="mk_kode" required>
+            {% for mk in mk_list %}
+                <option value="{{ mk.mk_kode }}">{{ mk.mk_kode }} - {{ mk.nama_mk }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Unggah Soal (gambar/pdf):</label>
+        <input type="file" name="file" required>
+
+        <label>Instruksi Tambahan (opsional):</label>
+        <textarea name="prompt_tambahan" placeholder="Contoh: Jelaskan dengan SQL query."></textarea>
+
+        <button type="submit">Proses Soal</button>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+    </form>
+</body>
+</html>

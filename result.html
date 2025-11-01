@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Jawaban AI</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f1f3f6; }
+        .container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 8px; }
+        a { text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📘 Hasil Analisis AI untuk {{ mk_kode }}</h2>
+
+        <h4>📝 Soal Dikenali:</h4>
+        <p>{{ soal_diunggah }}</p>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% else %}
+            <h4>💡 Jawaban Detail:</h4>
+            <p>{{ jawaban.jawaban_detail }}</p>
+
+            <h4>💻 Contoh Kode / Query:</h4>
+            <pre>{{ jawaban.contoh_kode }}</pre>
+        {% endif %}
+
+        <a href="{{ url_for('smart_generator') }}">← Kembali</a> | <a href="{{ url_for('riwayat') }}">Riwayat →</a>
+    </div>
+</body>
+</html>
